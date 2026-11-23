@@ -5,8 +5,7 @@ import KineticHeading from "../components/KineticHeading";
 import MagneticButton from "../components/MagneticButton";
 import SectionLabel from "../components/SectionLabel";
 import Footer from "../sections/Footer";
-// Shows every project with status "live" from src/data/projects.js; empty state otherwise.
-const published = projects.filter((p) => p.status === "live");
+// Shows every project from src/data/projects.js; empty state otherwise.
 export default function Projects() {
   const root = useRef();
   useEffect(() => initArchive(root.current), []);
@@ -14,11 +13,11 @@ export default function Projects() {
     <main ref={root} className="archive">
       <section className="sec archive__head">
         <SectionLabel n="↗">Projects — all work</SectionLabel>
-        <KineticHeading className="huge" lines={published.length ? ["COMPLETE", "ARCHIVE."] : ["THE WORK IS", "COMING."]} />
-        {!published.length && <p className="archive__empty" data-reveal>Projects are currently being built.</p>}
+        <KineticHeading className="huge" lines={projects.length ? ["COMPLETE", "ARCHIVE."] : ["THE WORK IS", "COMING."]} />
+        {!projects.length && <p className="archive__empty" data-reveal>Projects are currently being built.</p>}
       </section>
       <ul className="archive__list">
-        {published.map((p, i) => {
+        {projects.map((p, i) => {
           const n = String(i + 1).padStart(2, "0");
           return (
             <li key={p.slug} className="arow" data-reveal data-img={p.image} data-n={n} data-cursor="VIEW">

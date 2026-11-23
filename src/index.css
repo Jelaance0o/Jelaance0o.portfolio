@@ -313,5 +313,5 @@ main{overflow-x:clip}
 /* ===== v15: hero shape back to its original size ===== */
 .hero__shape{max-width:420px}
 /* ===== v16: sound toggle ===== */
-.sound{position:fixed;left:var(--pad);bottom:1rem;z-index:85;font-size:.65rem;letter-spacing:.14em;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:.55rem .85rem;background:rgba(5,5,5,.55);transition:color .3s,border-color .3s}
-.sound[aria-pressed="true"]{color:var(--acc);border-color:var(--acc)}.sound:hover{color:var(--fg)}
+.sound{justify-self:start;white-space:nowrap;font-size:.65rem;letter-spacing:.14em;color:var(--mut);transition:color .3s}
+.sound[aria-pressed="true"]{color:var(--mut)}.sound:hover,.sound:focus-visible{color:var(--fg)}

@@ -5,7 +5,6 @@ import Preloader from "./components/Preloader";
 import Starfield from "./components/Starfield";
 import Cursor from "./components/Cursor";
 import Navigation from "./components/Navigation";
-import SoundToggle from "./components/SoundToggle";
 import { initSfx } from "./audio/sfx";
 const Home = lazy(() => import("./pages/Home"));
 const Projects = lazy(() => import("./pages/Projects"));
@@ -21,7 +20,6 @@ export default function App() {
     <Preloader onDone={() => setReady(true)} />
     <Cursor />
     <Navigation />
-    <SoundToggle />
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Home ready={ready} />} />
