@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { nav, navMain } from "../data/services";
 import { lenis, scrollToId, onVelocity } from "../hooks/useLenis";
 import ResumeLink from "./ResumeLink";
+import { sfx } from "../audio/sfx";
 import SocialLinks from "./SocialLinks";
 const id = (n) => n.toLowerCase();
 const SHORT = ["Work", "About", "Contact"]; // concise desktop nav; full list lives in the mobile menu
@@ -11,7 +12,7 @@ export default function Navigation() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const { pathname } = useLocation(), navigate = useNavigate(), home = pathname === "/";
-  const menu = useRef(), tl = useRef(), bar = useRef(), openRef = useRef(false);
+  const menu = useRef(), tl = useRef(), bar = useRef(), openRef = useRef(false), first = useRef(true);
   useEffect(() => {
     const ctx = gsap.context(() => {
       tl.current = gsap.timeline({ paused: true, defaults: { ease: "power4.inOut" } })
@@ -37,6 +38,7 @@ export default function Navigation() {
   }, [home]);
   useEffect(() => {
     openRef.current = open;
+    if (first.current) first.current = false; else sfx.menu(open);
     open ? tl.current?.play() : tl.current?.reverse();
     open ? lenis?.stop() : lenis?.start();
     document.body.style.overflow = open ? "hidden" : "";

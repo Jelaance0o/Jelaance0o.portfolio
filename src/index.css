@@ -217,7 +217,7 @@ main{overflow-x:clip}
   .tech__item{padding:1rem 0;border-top:1px solid var(--line)}.tech__item:active{border-color:var(--acc)}.tech__item:hover{transform:none}
   .tech__panel{touch-action:pan-y}
   .tech__dots{display:flex;align-items:center;gap:.5rem;margin-top:1.5rem}.tech__dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}.tech__dots i.on{background:var(--acc);transform:scale(1.5)}.tech__dots .label{margin-left:auto}
-  .footer__legal{flex-direction:column;align-items:flex-start}
+  .footer__legal{flex-direction:column;align-items:flex-start}.footer__legal .totop{align-self:flex-end}
 }
 /* ===== v9: bigger hero words, CSS-only marquee, robust mobile swipe ===== */
 .hero{padding-inline:calc(var(--pad)*.5)}
@@ -312,3 +312,6 @@ main{overflow-x:clip}
 }
 /* ===== v15: hero shape back to its original size ===== */
 .hero__shape{max-width:420px}
+/* ===== v16: sound toggle ===== */
+.sound{position:fixed;left:var(--pad);bottom:1rem;z-index:85;font-size:.65rem;letter-spacing:.14em;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:.55rem .85rem;background:rgba(5,5,5,.55);transition:color .3s,border-color .3s}
+.sound[aria-pressed="true"]{color:var(--acc);border-color:var(--acc)}.sound:hover{color:var(--fg)}

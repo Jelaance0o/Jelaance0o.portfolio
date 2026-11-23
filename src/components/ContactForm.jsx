@@ -2,6 +2,7 @@ import { useState } from "react";
 import MagneticButton from "./MagneticButton";
 import { sendMessage } from "../services/web3forms";
 import { socials } from "../data/socials";
+import { sfx } from "../audio/sfx";
 const mail = socials.email.replace("mailto:", "");
 const validate = (v) => {
   const e = {};
@@ -28,8 +29,8 @@ export default function ContactForm() {
     const er = validate(v); setErr(er);
     if (Object.keys(er).length) return;
     setState("loading");
-    try { await sendMessage({ ...v, botcheck: hp }); setState("success"); }
-    catch (x) { setNote(x.code === "NO_KEY" ? "Form isn't configured yet (missing Web3Forms key)." : "Your message didn't go through."); setState("error"); }
+    try { await sendMessage({ ...v, botcheck: hp }); setState("success"); sfx.success(); }
+    catch (x) { setNote(x.code === "NO_KEY" ? "Form isn't configured yet (missing Web3Forms key)." : "Your message didn't go through."); sfx.error(); setState("error"); }
   };
   if (state === "success") return (<div className="sent" role="status"><h3>MESSAGE SENT ✓</h3><p>I'LL GET BACK TO YOU.</p><i className="sent__dot" /></div>);
   return (
