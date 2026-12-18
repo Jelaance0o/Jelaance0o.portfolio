@@ -1,4 +1,4 @@
-# JELAANCE0O — Creative Developer Portfolio
+# JELAANCE0O —Portfolio
 Frontend-only React portfolio: deep-space background, reactive stars, editorial motion, and a Web3Forms contact form.
 **Stack:** React · Vite · JavaScript · plain CSS · GSAP + ScrollTrigger · Lenis · React Router. No backend.
 
